@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A memory gallery for Ismail Selim Aytemur."
+    />
+    <title>&#304;smail Selim Aytemur &mdash; Memories</title>
+    <link
+      rel="stylesheet"
+      href="assets/vendor/photoswipe/photoswipe.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <h1 class="site-title">
+        <span>&#304;smail Selim Aytemur</span>
+        <span class="site-dates">1939&ndash;2025</span>
+      </h1>
+      <img
+        class="divider"
+        src="assets/28a21.svg"
+        alt=""
+        width="1440"
+        height="10"
+      />
+    </header>
+
+    <main>
+      <section class="memorial-music" aria-labelledby="music-title">
+        <div class="music-copy">
+          <p class="music-label">In loving memory</p>
+          <h2 id="music-title">A Song for Grandpa</h2>
+          <audio id="memorial-audio" preload="metadata">
+            <source
+              src="assets/music/grandpa-song.mp3"
+              type="audio/mpeg"
+            />
+            Your browser does not support audio playback.
+          </audio>
+          <div class="music-controls">
+            <button
+              class="music-button"
+              id="music-toggle"
+              type="button"
+              aria-controls="memorial-audio"
+              aria-label="Play song"
+            >
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span>Play song</span>
+            </button>
+            <span class="music-time" id="music-time" aria-live="off">
+              0:00 / 0:00
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery" aria-label="Memory gallery">
+        <a
+          class="image-placeholder"
+          href="assets/photos/dedem/1945.JPG"
+          data-pswp-width="2008"
+          data-pswp-height="2962"
+          aria-label="Open the 1945 photo in the full-screen gallery"
+        >
+          <img class="memory-photo" src="assets/photos/dedem/1945.JPG" alt="A treasured memory of Ismail Selim Aytemur from 1945" width="2008" height="2962" loading="lazy" />
+        </a>
+        <a
+          class="image-placeholder"
+          href="assets/photos/dedem/1964.jpeg"
+          data-pswp-width="425"
+          data-pswp-height="553"
+          aria-label="Open the 1964 photo in the full-screen gallery"
+        >
+          <img class="memory-photo" src="assets/photos/dedem/1964.jpeg" alt="A treasured memory of Ismail Selim Aytemur from 1964" width="425" height="553" loading="lazy" />
+        </a>
+        <a
+          class="image-placeholder"
+          href="assets/photos/dedem/1978.jpg"
+          data-pswp-width="1099"
+          data-pswp-height="1542"
+          aria-label="Open the 1978 photo in the full-screen gallery"
+        >
+          <img class="memory-photo" src="assets/photos/dedem/1978.jpg" alt="A treasured memory of Ismail Selim Aytemur from 1978" width="1099" height="1542" loading="lazy" />
+        </a>
+        <a
+          class="image-placeholder"
+          href="assets/photos/dedem/1982.jpg"
+          data-pswp-width="1108"
+          data-pswp-height="1578"
+          aria-label="Open the 1982 photo in the full-screen gallery"
+        >
+          <img class="memory-photo" src="assets/photos/dedem/1982.jpg" alt="A treasured memory of Ismail Selim Aytemur from 1982" width="1108" height="1578" loading="lazy" />
+        </a>
+        <a
+          class="image-placeholder"
+          href="assets/photos/dedem/1993.jpeg"
+          data-pswp-width="1062"
+          data-pswp-height="1600"
+          aria-label="Open the 1993 photo in the full-screen gallery"
+        >
+          <img class="memory-photo" src="assets/photos/dedem/1993.jpeg" alt="A treasured memory of Ismail Selim Aytemur from 1993" width="1062" height="1600" loading="lazy" />
+        </a>
+        <a
+          class="image-placeholder"
+          href="assets/photos/dedem/1995.JPG"
+          data-pswp-width="1293"
+          data-pswp-height="935"
+          aria-label="Open the 1995 photo in the full-screen gallery"
+        >
+          <img class="memory-photo" src="assets/photos/dedem/1995.JPG" alt="A treasured memory of Ismail Selim Aytemur from 1995" width="1293" height="935" loading="lazy" />
+        </a>
+      </section>
+
+    </main>
+
+    <script>
+      const audio = document.getElementById("memorial-audio");
+      const toggle = document.getElementById("music-toggle");
+      const toggleText = toggle.querySelector("span");
+      const toggleIcon = toggle.querySelector("path");
+      const time = document.getElementById("music-time");
+
+      function formatTime(seconds) {
+        if (!Number.isFinite(seconds)) return "0:00";
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = Math.floor(seconds % 60)
+          .toString()
+          .padStart(2, "0");
+        return `${minutes}:${remainingSeconds}`;
+      }
+
+      function updateTime() {
+        time.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+      }
+
+      function updateButton(isPlaying) {
+        toggleText.textContent = isPlaying ? "Pause song" : "Play song";
+        toggle.setAttribute("aria-label", isPlaying ? "Pause song" : "Play song");
+        toggleIcon.setAttribute(
+          "d",
+          isPlaying ? "M7 5h4v14H7zm6 0h4v14h-4z" : "M8 5v14l11-7z",
+        );
+      }
+
+      toggle.addEventListener("click", async () => {
+        if (audio.paused) {
+          try {
+            await audio.play();
+          } catch (error) {
+            toggleText.textContent = "Song unavailable";
+          }
+        } else {
+          audio.pause();
+        }
+      });
+
+      audio.addEventListener("play", () => updateButton(true));
+      audio.addEventListener("pause", () => updateButton(false));
+      audio.addEventListener("ended", () => updateButton(false));
+      audio.addEventListener("loadedmetadata", updateTime);
+      audio.addEventListener("timeupdate", updateTime);
+    </script>
+    <script type="module">
+      import PhotoSwipeLightbox from "./assets/vendor/photoswipe/photoswipe-lightbox.esm.min.js";
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      const lightbox = new PhotoSwipeLightbox({
+        gallery: ".gallery",
+        children: ".image-placeholder",
+        pswpModule: () =>
+          import("./assets/vendor/photoswipe/photoswipe.esm.min.js"),
+        bgOpacity: 0.94,
+        showHideAnimationType: reducedMotion ? "none" : "zoom",
+        showAnimationDuration: reducedMotion ? 0 : 333,
+        hideAnimationDuration: reducedMotion ? 0 : 333,
+        bgClickAction: "close",
+        imageClickAction: "zoom-or-close",
+        wheelToZoom: true,
+        secondaryZoomLevel: "fill",
+        maxZoomLevel: 4,
+        returnFocus: true,
+      });
+
+      lightbox.init();
+    </script>
+  </body>
+</html>
