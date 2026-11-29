@@ -152,7 +152,9 @@ body {
 .image-placeholder {
   min-width: 0;
   height: 264px;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: var(--radius);
   overflow: hidden;
   color: inherit;
@@ -178,22 +180,22 @@ body {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: var(--photo-position, 50% 50%);
 }
 
 .image-placeholder:nth-child(4n + 1),
 .image-placeholder:nth-child(4n + 4) {
-  background: var(--yellow);
+  background: #000000;
 }
 
 .image-placeholder:nth-child(4n + 2),
 .image-placeholder:nth-child(4n + 3) {
-  background: var(--green);
+  background: #000000;
 }
 
 .pswp {
-  --pswp-bg: #0b0b08;
+  --pswp-bg: #000000;
   --pswp-placeholder-bg: #242310;
   --pswp-icon-color: var(--yellow);
   --pswp-icon-color-secondary: #332c00;

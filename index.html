@@ -68,54 +68,60 @@
           href="assets/photos/dedem/1945.JPG"
           data-pswp-width="2008"
           data-pswp-height="2962"
+          data-cropped="true"
           aria-label="Open the 1945 photo in the full-screen gallery"
         >
-          <img class="memory-photo" src="assets/photos/dedem/1945.JPG" alt="A treasured memory of Ismail Selim Aytemur from 1945" width="2008" height="2962" loading="lazy" />
+          <img class="memory-photo" src="assets/photos/dedem/1945.JPG" alt="A treasured memory of Ismail Selim Aytemur from 1945" width="2008" height="2962" loading="lazy" style="--photo-position: 50% 14%" />
         </a>
         <a
           class="image-placeholder"
           href="assets/photos/dedem/1964.jpeg"
           data-pswp-width="425"
           data-pswp-height="553"
+          data-cropped="true"
           aria-label="Open the 1964 photo in the full-screen gallery"
         >
-          <img class="memory-photo" src="assets/photos/dedem/1964.jpeg" alt="A treasured memory of Ismail Selim Aytemur from 1964" width="425" height="553" loading="lazy" />
+          <img class="memory-photo" src="assets/photos/dedem/1964.jpeg" alt="A treasured memory of Ismail Selim Aytemur from 1964" width="425" height="553" loading="lazy" style="--photo-position: 50% 28%" />
         </a>
         <a
           class="image-placeholder"
           href="assets/photos/dedem/1978.jpg"
           data-pswp-width="1099"
           data-pswp-height="1542"
+          data-cropped="true"
           aria-label="Open the 1978 photo in the full-screen gallery"
         >
-          <img class="memory-photo" src="assets/photos/dedem/1978.jpg" alt="A treasured memory of Ismail Selim Aytemur from 1978" width="1099" height="1542" loading="lazy" />
+          <img class="memory-photo" src="assets/photos/dedem/1978.jpg" alt="A treasured memory of Ismail Selim Aytemur from 1978" width="1099" height="1542" loading="lazy" style="--photo-position: 50% 9%" />
         </a>
         <a
           class="image-placeholder"
           href="assets/photos/dedem/1982.jpg"
-          data-pswp-width="1108"
-          data-pswp-height="1578"
+          data-pswp-width="1578"
+          data-pswp-height="1108"
+          data-cropped="true"
           aria-label="Open the 1982 photo in the full-screen gallery"
         >
-          <img class="memory-photo" src="assets/photos/dedem/1982.jpg" alt="A treasured memory of Ismail Selim Aytemur from 1982" width="1108" height="1578" loading="lazy" />
+          <img class="memory-photo" src="assets/photos/dedem/1982.jpg" alt="A treasured memory of Ismail Selim Aytemur from 1982" width="1578" height="1108" loading="lazy" style="--photo-position: 50% 42%" />
         </a>
         <a
           class="image-placeholder"
           href="assets/photos/dedem/1993.jpeg"
           data-pswp-width="1062"
           data-pswp-height="1600"
+          data-cropped="true"
           aria-label="Open the 1993 photo in the full-screen gallery"
         >
-          <img class="memory-photo" src="assets/photos/dedem/1993.jpeg" alt="A treasured memory of Ismail Selim Aytemur from 1993" width="1062" height="1600" loading="lazy" />
+          <img class="memory-photo" src="assets/photos/dedem/1993.jpeg" alt="A treasured memory of Ismail Selim Aytemur from 1993" width="1062" height="1600" loading="lazy" style="--photo-position: 50% 10%" />
         </a>
         <a
           class="image-placeholder"
           href="assets/photos/dedem/1995.JPG"
           data-pswp-width="1293"
           data-pswp-height="935"
+          data-cropped="true"
           aria-label="Open the 1995 photo in the full-screen gallery"
         >
-          <img class="memory-photo" src="assets/photos/dedem/1995.JPG" alt="A treasured memory of Ismail Selim Aytemur from 1995" width="1293" height="935" loading="lazy" />
+          <img class="memory-photo" src="assets/photos/dedem/1995.JPG" alt="A treasured memory of Ismail Selim Aytemur from 1995" width="1293" height="935" loading="lazy" style="--photo-position: 50% 50%" />
         </a>
       </section>
 
@@ -168,9 +174,9 @@
       audio.addEventListener("loadedmetadata", updateTime);
       audio.addEventListener("timeupdate", updateTime);
     </script>
-    <script type="module">
-      import PhotoSwipeLightbox from "./assets/vendor/photoswipe/photoswipe-lightbox.esm.min.js";
-
+    <script src="assets/vendor/photoswipe/photoswipe.umd.min.js"></script>
+    <script src="assets/vendor/photoswipe/photoswipe-lightbox.umd.min.js"></script>
+    <script>
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
@@ -178,16 +184,16 @@
       const lightbox = new PhotoSwipeLightbox({
         gallery: ".gallery",
         children: ".image-placeholder",
-        pswpModule: () =>
-          import("./assets/vendor/photoswipe/photoswipe.esm.min.js"),
-        bgOpacity: 0.94,
+        pswpModule: PhotoSwipe,
+        bgOpacity: 0.3,
         showHideAnimationType: reducedMotion ? "none" : "zoom",
         showAnimationDuration: reducedMotion ? 0 : 333,
         hideAnimationDuration: reducedMotion ? 0 : 333,
         bgClickAction: "close",
         imageClickAction: "zoom-or-close",
         wheelToZoom: true,
-        secondaryZoomLevel: "fill",
+        initialZoomLevel: "fit",
+        secondaryZoomLevel: 1,
         maxZoomLevel: 4,
         returnFocus: true,
       });
