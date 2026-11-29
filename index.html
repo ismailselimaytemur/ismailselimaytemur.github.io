@@ -12,7 +12,7 @@
       rel="stylesheet"
       href="assets/vendor/photoswipe/photoswipe.css"
     />
-    <link rel="stylesheet" href="styles.css?v=20261129-1" />
+    <link rel="stylesheet" href="styles.css?v=20261129-2" />
   </head>
 
   <body>
@@ -43,21 +43,35 @@
             Tarayıcınız ses oynatmayı desteklemiyor.
           </audio>
           <div class="music-controls">
+            <div class="playback-controls">
+              <button
+                class="music-button"
+                id="music-toggle"
+                type="button"
+                aria-controls="memorial-audio"
+                aria-label="Şarkıyı çal"
+              >
+                <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span>Şarkıyı çal</span>
+              </button>
+              <span class="music-time" id="music-time" aria-live="off">
+                0:00 / 0:00
+              </span>
+            </div>
             <button
-              class="music-button"
-              id="music-toggle"
+              class="gallery-sort-button"
+              id="gallery-sort"
               type="button"
-              aria-controls="memorial-audio"
-              aria-label="Şarkıyı çal"
+              aria-pressed="false"
+              aria-label="Sıralama: Eskiden yeniye. Yeniden eskiye sıralamak için basın."
             >
-              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M8 5v14l11-7z" />
+              <svg class="sort-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16M4 12h12M4 18h8" />
               </svg>
-              <span>Şarkıyı çal</span>
+              <span id="gallery-sort-text" aria-live="polite">Eskiden yeniye</span>
             </button>
-            <span class="music-time" id="music-time" aria-live="off">
-              0:00 / 0:00
-            </span>
           </div>
         </div>
       </section>
@@ -899,21 +913,61 @@
         return years ? Number(years.at(-1)) : Number.POSITIVE_INFINITY;
       }
 
-      galleryItems
-        .sort((firstItem, secondItem) => {
-          const yearDifference =
-            getGalleryItemYear(firstItem) - getGalleryItemYear(secondItem);
+      const gallerySortButton = document.getElementById("gallery-sort");
+      const gallerySortText = document.getElementById("gallery-sort-text");
+      let gallerySortDirection = "ascending";
 
-          return (
-            yearDifference ||
-            getGalleryItemLabel(firstItem).localeCompare(
+      function sortGallery(direction) {
+        const directionMultiplier = direction === "ascending" ? 1 : -1;
+
+        galleryItems
+          .sort((firstItem, secondItem) => {
+            const firstYear = getGalleryItemYear(firstItem);
+            const secondYear = getGalleryItemYear(secondItem);
+            const labelDifference = getGalleryItemLabel(firstItem).localeCompare(
               getGalleryItemLabel(secondItem),
               "tr",
               { numeric: true },
-            )
-          );
-        })
-        .forEach((item) => galleryElement.append(item));
+            );
+
+            if (!Number.isFinite(firstYear) && !Number.isFinite(secondYear)) {
+              return labelDifference;
+            }
+            if (!Number.isFinite(firstYear)) return 1;
+            if (!Number.isFinite(secondYear)) return -1;
+
+            const yearDifference = (firstYear - secondYear) * directionMultiplier;
+
+            return (
+              yearDifference ||
+              labelDifference * directionMultiplier
+            );
+          })
+          .forEach((item) => galleryElement.append(item));
+      }
+
+      function updateGallerySortButton() {
+        const isDescending = gallerySortDirection === "descending";
+        const currentLabel = isDescending ? "Yeniden eskiye" : "Eskiden yeniye";
+        const nextLabel = isDescending ? "eskiden yeniye" : "yeniden eskiye";
+
+        gallerySortText.textContent = currentLabel;
+        gallerySortButton.setAttribute("aria-pressed", String(isDescending));
+        gallerySortButton.setAttribute(
+          "aria-label",
+          `Sıralama: ${currentLabel}. ${nextLabel} sıralamak için basın.`,
+        );
+      }
+
+      gallerySortButton.addEventListener("click", () => {
+        gallerySortDirection =
+          gallerySortDirection === "ascending" ? "descending" : "ascending";
+        sortGallery(gallerySortDirection);
+        updateGallerySortButton();
+      });
+
+      sortGallery(gallerySortDirection);
+      updateGallerySortButton();
 
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
